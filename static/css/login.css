@@ -1,0 +1,68 @@
+/* ==========================
+   Employee Login Page
+========================== */
+
+body{
+    background:#eef2f7;
+}
+
+.login-container{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.login-card{
+    width:420px;
+    border:none;
+    border-radius:20px;
+    overflow:hidden;
+    box-shadow:0 15px 40px rgba(0,0,0,.15);
+}
+
+.login-header{
+    background:linear-gradient(135deg,#198754,#0d6efd);
+    color:white;
+    text-align:center;
+    padding:30px;
+}
+
+.login-header h2{
+    margin-bottom:10px;
+    font-weight:bold;
+}
+
+.login-body{
+    background:white;
+    padding:35px;
+}
+
+.login-body label{
+    font-weight:600;
+    margin-bottom:8px;
+}
+
+.login-body .form-control{
+    height:50px;
+}
+
+.login-btn{
+    width:100%;
+    height:50px;
+    border-radius:10px;
+    font-weight:bold;
+}
+
+.login-footer{
+    text-align:center;
+    padding-top:20px;
+}
+
+.login-footer a{
+    text-decoration:none;
+}
+
+.login-footer a:hover{
+    text-decoration:underline;
+}

@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Login{% endblock %}
+
+{% block css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/login.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<div class="container login-container">
+
+    <div class="card login-card">
+
+        <div class="login-header bg-dark">
+
+            <h2>Admin Login</h2>
+
+            <p>Authorized Access Only</p>
+
+        </div>
+
+        <div class="login-body">
+
+            <form action="/admin-login" method="POST">
+
+                <label>Admin Username</label>
+
+                <input
+                    type="text"
+                    name="username"
+                    class="form-control"
+                    required>
+
+                <label>Password</label>
+
+                <div class="input-group">
+
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        class="form-control"
+                        required>
+
+                    <button
+                        class="btn btn-outline-secondary"
+                        type="button"
+                        onclick="togglePassword()">
+
+                        👁
+
+                    </button>
+
+                </div>
+
+                <button
+                    class="btn btn-dark login-btn mt-4">
+
+                    Admin Login
+
+                </button>
+
+            </form>
+
+            <div class="login-footer">
+
+                <a href="{{ url_for('home') }}">
+
+                    ← Back to Home
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
+
+{% block js %}
+<script src="{{ url_for('static', filename='js/login.js') }}"></script>
+{% endblock %}

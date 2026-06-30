@@ -1,0 +1,131 @@
+{% extends "base.html" %}
+
+{% block title %}Employee Dashboard{% endblock %}
+
+{% block css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<div class="sidebar">
+
+    <h3>Employee Panel</h3>
+
+    <a href="#">🏠 Dashboard</a>
+
+    <a href="#">👤 My Profile</a>
+
+    <a href="#">📦 My Assets</a>
+
+    <a href="#">🔑 Change Password</a>
+
+    <a href="/">🚪 Logout</a>
+
+</div>
+
+<div class="main-content">
+
+    <h2>Welcome {{ username }} 👋</h2>
+
+    <div class="row mt-4">
+
+        <div class="col-md-3">
+
+            <div class="dashboard-card card-blue">
+
+                <h5>Employee ID</h5>
+
+                <h3>{{ employee_id }}</h3>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-3">
+
+            <div class="dashboard-card card-green">
+
+                <h5>Status</h5>
+
+                <h3>{{ status }}</h3>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-3">
+
+            <div class="dashboard-card card-orange">
+
+                <h5>Department</h5>
+
+                <h3>{{ department }}</h3>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-3">
+
+            <div class="dashboard-card card-red">
+
+                <h5>Assets</h5>
+
+                <h3>{{ assets }}</h3>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="table-box">
+
+        <h3>Profile Information</h3>
+
+        <table class="table table-bordered">
+
+            <tr>
+
+                <th>Full Name</th>
+
+                <td>{{ username }}</td>
+
+            </tr>
+
+            <tr>
+
+                <th>Email</th>
+
+                <td>{{ email }}</td>
+
+            </tr>
+
+            <tr>
+
+                <th>Phone</th>
+
+                <td>{{ phone }}</td>
+
+            </tr>
+
+            <tr>
+
+                <th>Department</th>
+
+                <td>{{ department }}</td>
+
+            </tr>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}
+
+{% block js %}
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}

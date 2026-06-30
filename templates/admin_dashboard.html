@@ -1,0 +1,372 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard{% endblock %}
+
+{% block css %}
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/employees.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/assets.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/reports.css') }}">
+
+{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+<div class="row">
+
+<!-- Sidebar -->
+
+<div class="col-md-2 bg-dark text-white vh-100 p-4">
+
+<h3 class="text-center">
+
+Admin Panel
+
+</h3>
+
+<hr>
+
+<a href="/admin-dashboard" class="text-white d-block text-decoration-none mb-3">
+
+🏠 Dashboard
+
+</a>
+
+<a href="#employeeTable" class="text-white d-block text-decoration-none mb-3">
+
+👨 Employees
+
+</a>
+
+<a href="#" class="text-white d-block text-decoration-none mb-3">
+
+📦 Assets
+
+</a>
+
+<a href="#" class="text-white d-block text-decoration-none mb-3">
+
+📊 Reports
+
+</a>
+
+<a href="/" class="text-danger d-block text-decoration-none mt-5">
+
+🚪 Logout
+
+</a>
+
+</div>
+
+<!-- Main Content -->
+
+<div class="col-md-10 p-4">
+
+<h2>
+
+Welcome Admin 👋
+
+</h2>
+
+<hr>
+<!-- Statistics Cards -->
+
+<div class="row mt-4">
+
+    <div class="col-md-3 mb-4">
+
+        <div class="card text-white bg-primary shadow">
+
+            <div class="card-body text-center">
+
+                <h5>Total Employees</h5>
+
+                <h2>{{ total_employees }}</h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-3 mb-4">
+
+        <div class="card text-white bg-success shadow">
+
+            <div class="card-body text-center">
+
+                <h5>Approved</h5>
+
+                <h2>{{ approved }}</h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-3 mb-4">
+
+        <div class="card text-white bg-warning shadow">
+
+            <div class="card-body text-center">
+
+                <h5>Pending</h5>
+
+                <h2>{{ pending }}</h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-3 mb-4">
+
+        <div class="card text-white bg-danger shadow">
+
+            <div class="card-body text-center">
+
+                <h5>Total Assets</h5>
+
+                <h2>{{ total_assets }}</h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- Search -->
+
+<div class="card shadow mb-4">
+
+    <div class="card-body">
+
+        <form action="/search" method="GET">
+
+            <div class="row">
+
+                <div class="col-md-10">
+
+                    <input
+                        type="text"
+                        name="keyword"
+                        class="form-control"
+                        placeholder="Search Employee Name...">
+
+                </div>
+
+                <div class="col-md-2">
+
+                    <button
+                        class="btn btn-primary w-100">
+
+                        Search
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+<!-- Employee Table -->
+
+<div class="card shadow" id="employeeTable">
+
+<div class="card-header bg-dark text-white">
+
+<h4>
+
+Employee List
+
+</h4>
+
+</div>
+
+<div class="card-body">
+
+<div class="table-responsive">
+
+<table class="table table-bordered table-hover">
+
+<thead class="table-dark">
+
+<tr>
+
+<th>ID</th>
+
+<th>Employee ID</th>
+
+<th>Name</th>
+
+<th>Department</th>
+
+<th>Email</th>
+
+<th>Phone</th>
+
+<th>Status</th>
+
+<th>Action</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+{% for employee in employees %}
+<tr>
+
+    <td>{{ employee.id }}</td>
+
+    <td>
+
+        {% if employee.employee_id %}
+
+            {{ employee.employee_id }}
+
+        {% else %}
+
+            <span class="text-muted">Not Assigned</span>
+
+        {% endif %}
+
+    </td>
+
+    <td>{{ employee.full_name }}</td>
+
+    <td>{{ employee.department }}</td>
+
+    <td>{{ employee.email }}</td>
+
+    <td>{{ employee.phone }}</td>
+
+    <td>
+
+        {% if employee.status == "Approved" %}
+
+            <span class="badge bg-success">
+
+                Approved
+
+            </span>
+
+        {% elif employee.status == "Pending" %}
+
+            <span class="badge bg-warning text-dark">
+
+                Pending
+
+            </span>
+
+        {% else %}
+
+            <span class="badge bg-danger">
+
+                Rejected
+
+            </span>
+
+        {% endif %}
+
+    </td>
+
+    <td>
+
+        {% if employee.status == "Pending" %}
+
+        <a href="{{ url_for('approve_employee', user_id=employee.id) }}"
+           class="btn btn-success btn-sm">
+
+            ✔ Approve
+
+        </a>
+
+        <a href="{{ url_for('reject_employee', user_id=employee.id) }}"
+           class="btn btn-danger btn-sm">
+
+            ✖ Reject
+
+        </a>
+
+        {% elif employee.status == "Approved" %}
+
+        <span class="text-success fw-bold">
+
+            Approved
+
+        </span>
+
+        {% else %}
+
+        <span class="text-danger fw-bold">
+
+            Rejected
+
+        </span>
+
+        {% endif %}
+
+    </td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+</div>
+<!-- Footer -->
+
+<div class="card mt-4 shadow">
+
+    <div class="card-body text-center">
+
+        <h5 class="text-primary">
+
+            Smart Inventory & Employee Management System
+
+        </h5>
+
+        <p class="text-muted mb-0">
+
+            Admin Dashboard | Flask • SQLite • Bootstrap
+
+        </p>
+
+    </div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+{% endblock %}
+
+{% block js %}
+
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+
+{% endblock %}

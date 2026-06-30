@@ -1,0 +1,52 @@
+/* ==========================
+   Profile Page CSS
+========================== */
+
+.profile-container{
+    padding:40px;
+}
+
+.profile-card{
+    background:white;
+    border-radius:20px;
+    padding:40px;
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+}
+
+.profile-header{
+    text-align:center;
+}
+
+.profile-img{
+    width:140px;
+    height:140px;
+    border-radius:50%;
+    border:5px solid #2563eb;
+    object-fit:cover;
+}
+
+.profile-header h2{
+    margin-top:20px;
+    font-weight:bold;
+}
+
+.profile-header p{
+    color:#666;
+}
+
+.profile-info{
+    margin-top:30px;
+}
+
+.profile-info h5{
+    font-weight:600;
+}
+
+.profile-info p{
+    color:#555;
+}
+
+.edit-profile-btn{
+    width:100%;
+    margin-top:20px;
+}

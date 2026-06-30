@@ -1,0 +1,26 @@
+.register-container{
+    margin-top:40px;
+    margin-bottom:40px;
+}
+
+.register-card{
+    max-width:950px;
+    margin:auto;
+    border-radius:20px;
+    overflow:hidden;
+    box-shadow:0 10px 25px rgba(0,0,0,.15);
+}
+
+.register-body{
+    padding:30px;
+}
+
+.form-control,
+.form-select{
+    height:52px;
+    margin-bottom:20px;
+}
+
+.row{
+    margin-bottom:10px;
+}

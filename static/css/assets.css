@@ -1,0 +1,34 @@
+/* ==========================
+   Assets Page CSS
+========================== */
+
+.asset-container{
+    padding:30px;
+}
+
+.asset-card{
+    background:white;
+    border-radius:15px;
+    padding:20px;
+    box-shadow:0 8px 20px rgba(0,0,0,.08);
+    transition:.3s;
+}
+
+.asset-card:hover{
+    transform:translateY(-5px);
+}
+
+.asset-icon{
+    font-size:50px;
+    color:#0d6efd;
+    margin-bottom:15px;
+}
+
+.asset-title{
+    font-weight:bold;
+}
+
+.asset-status{
+    color:#198754;
+    font-weight:bold;
+}

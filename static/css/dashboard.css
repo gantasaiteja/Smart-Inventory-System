@@ -1,0 +1,109 @@
+/* ==========================
+   Dashboard CSS
+========================== */
+
+body{
+    background:#f5f7fb;
+}
+
+.sidebar{
+    width:250px;
+    min-height:100vh;
+    background:#1f2937;
+    color:white;
+    position:fixed;
+    left:0;
+    top:0;
+    padding-top:20px;
+}
+
+.sidebar h3{
+    text-align:center;
+    margin-bottom:30px;
+    font-weight:bold;
+}
+
+.sidebar a{
+    display:block;
+    color:white;
+    text-decoration:none;
+    padding:15px 20px;
+    transition:.3s;
+}
+
+.sidebar a:hover{
+    background:#2563eb;
+    padding-left:30px;
+}
+
+.main-content{
+    margin-left:250px;
+    padding:30px;
+}
+
+.dashboard-card{
+    border:none;
+    border-radius:15px;
+    padding:25px;
+    color:white;
+    transition:.3s;
+}
+
+.dashboard-card:hover{
+    transform:translateY(-5px);
+}
+
+.card-blue{
+    background:#2563eb;
+}
+
+.card-green{
+    background:#16a34a;
+}
+
+.card-orange{
+    background:#ea580c;
+}
+
+.card-red{
+    background:#dc2626;
+}
+
+.table-box{
+    background:white;
+    padding:20px;
+    border-radius:15px;
+    margin-top:30px;
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+}
+
+.table thead{
+    background:#2563eb;
+    color:white;
+}
+
+.profile-box{
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.profile-box img{
+    width:45px;
+    height:45px;
+    border-radius:50%;
+}
+
+@media(max-width:992px){
+
+.sidebar{
+position:relative;
+width:100%;
+height:auto;
+}
+
+.main-content{
+margin-left:0;
+}
+
+}

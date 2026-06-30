@@ -1,0 +1,159 @@
+{% extends "base.html" %}
+
+{% block title %}My Assets{% endblock %}
+
+{% block css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/assets.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<div class="sidebar">
+
+<h3>Employee Panel</h3>
+
+<a href="/employee-dashboard">🏠 Dashboard</a>
+
+<a href="/profile">👤 My Profile</a>
+
+<a href="/assets">📦 My Assets</a>
+
+<a href="/">🚪 Logout</a>
+
+</div>
+
+<div class="main-content">
+
+<h2 class="mb-4">
+
+Assigned Assets
+
+</h2>
+
+<div class="row">
+
+<div class="col-md-4">
+
+<div class="asset-card text-center">
+
+<div class="asset-icon">
+
+💻
+
+</div>
+
+<h4 class="asset-title">
+
+HP Laptop
+
+</h4>
+
+<p>
+
+Asset ID :
+AST001
+
+</p>
+
+<p>
+
+Serial :
+HP-879654
+
+</p>
+
+<p class="asset-status">
+
+Assigned
+
+</p>
+
+</div>
+
+</div>
+
+<div class="col-md-4">
+
+<div class="asset-card text-center">
+
+<div class="asset-icon">
+
+🖥
+
+</div>
+
+<h4 class="asset-title">
+
+Dell Monitor
+
+</h4>
+
+<p>
+
+Asset ID :
+AST002
+
+</p>
+
+<p>
+
+Serial :
+DL-459821
+
+</p>
+
+<p class="asset-status">
+
+Assigned
+
+</p>
+
+</div>
+
+</div>
+
+<div class="col-md-4">
+
+<div class="asset-card text-center">
+
+<div class="asset-icon">
+
+⌨
+
+</div>
+
+<h4 class="asset-title">
+
+Logitech Keyboard
+
+</h4>
+
+<p>
+
+Asset ID :
+AST003
+
+</p>
+
+<p>
+
+Serial :
+KB-785214
+
+</p>
+
+<p class="asset-status">
+
+Assigned
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+{% endblock %}

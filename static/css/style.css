@@ -1,0 +1,167 @@
+/* ==========================================
+   Smart Inventory System
+   Common Styles
+========================================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;
+}
+
+body{
+    background:#f5f7fb;
+    color:#333;
+}
+
+/* Navbar */
+
+.navbar{
+    box-shadow:0 3px 10px rgba(0,0,0,.1);
+}
+
+.navbar-brand{
+    font-weight:bold;
+    font-size:24px;
+}
+
+/* Buttons */
+
+.btn{
+    border-radius:10px;
+    transition:.3s;
+}
+
+.btn:hover{
+    transform:translateY(-2px);
+}
+
+/* Cards */
+
+.card{
+    border:none;
+    border-radius:20px;
+    overflow:hidden;
+}
+
+.card-header{
+    font-weight:bold;
+}
+
+/* Form */
+
+.form-control,
+.form-select{
+
+    border-radius:10px;
+    padding:12px;
+
+}
+
+.form-control:focus,
+.form-select:focus{
+
+    box-shadow:none;
+    border-color:#0d6efd;
+
+}
+
+/* Tables */
+
+.table{
+
+    border-radius:10px;
+    overflow:hidden;
+
+}
+
+.table thead{
+
+    background:#0d6efd;
+    color:white;
+
+}
+
+/* Dashboard Cards */
+
+.stat-card{
+
+    color:white;
+    border-radius:15px;
+    padding:25px;
+    text-align:center;
+
+}
+
+.bg-blue{
+
+    background:#0d6efd;
+
+}
+
+.bg-green{
+
+    background:#198754;
+
+}
+
+.bg-orange{
+
+    background:#fd7e14;
+
+}
+
+.bg-red{
+
+    background:#dc3545;
+
+}
+
+/* Sidebar */
+
+.sidebar{
+
+    min-height:100vh;
+    background:#212529;
+
+}
+
+.sidebar a{
+
+    display:block;
+    color:white;
+    padding:12px;
+    text-decoration:none;
+    transition:.3s;
+
+}
+
+.sidebar a:hover{
+
+    background:#0d6efd;
+
+}
+
+/* Footer */
+
+footer{
+
+    background:#212529;
+    color:white;
+    text-align:center;
+    padding:20px;
+
+}
+
+/* Responsive */
+
+@media(max-width:768px){
+
+.sidebar{
+
+min-height:auto;
+
+}
+
+}

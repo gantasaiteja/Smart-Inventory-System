@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+
+{% block title %}Employee Login{% endblock %}
+
+{% block css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/login.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<div class="container login-container">
+
+<div class="card login-card">
+
+<div class="login-header">
+
+<h2>Employee Login</h2>
+
+<p>Login to continue</p>
+
+</div>
+
+<div class="login-body">
+
+<form action="/login" method="POST">
+
+<label>Username</label>
+
+<input
+type="text"
+name="username"
+class="form-control"
+required>
+
+<label>Password</label>
+
+<div class="input-group">
+
+<input
+type="password"
+id="password"
+name="password"
+class="form-control"
+required>
+
+<button
+class="btn btn-outline-secondary"
+type="button"
+onclick="togglePassword()">
+
+👁
+
+</button>
+
+</div>
+
+<button
+class="btn btn-success login-btn mt-4">
+
+Login
+
+</button>
+
+</form>
+
+<div class="login-footer">
+
+Don't have an account?
+
+<a href="{{ url_for('register') }}">
+
+Register
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+{% endblock %}
+
+{% block js %}
+<script src="{{ url_for('static', filename='js/login.js') }}"></script>
+{% endblock %}
